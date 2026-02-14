@@ -1,24 +1,24 @@
 {
     "name": "isometriks/spam-bundle",
-    "description": "Provides spam protection for Symfony forms",
+    "description": "Spam protection for Symfony forms, using timed and honeypot prevention",
     "keywords": ["spam", "symfony", "form", "bundle"],
     "require": {
         "php": ">=7.4",
-        "symfony/config": "^5.4 || ^6.0 || ^7.0",
-        "symfony/dependency-injection": "^5.4 || ^6.0 || ^7.0",
-        "symfony/event-dispatcher": "^5.4 || ^6.0 || ^7.0",
-        "symfony/form": "^5.4 || ^6.0 || ^7.0",
-        "symfony/http-foundation": "^5.4 || ^6.0 || ^7.0",
-        "symfony/http-kernel": "^5.4 || ^6.0 || ^7.0",
-        "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
+        "symfony/form": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+        "symfony/options-resolver": "^6.4 || ^7.0 || ^8.0",
         "symfony/translation-contracts": "1.0 || ^2.0 || ^3.0",
-        "symfony/framework-bundle": "^5.4 || ^6.0 || ^7.0"
+        "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.4",
         "phpunit/phpunit": "^9.1.1 || ^9.5",
-        "symfony/phpunit-bridge": "^5.4 || ^6.0 || ^7.0",
-        "symfony/yaml": "^5.4 || ^6.0 || ^7.0"
+        "symfony/phpunit-bridge": "^6.4 || ^7.0 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
     },
     "authors": [
         {
@@ -34,8 +34,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "Isometriks\\Bundle\\SpamBundle\\": "",
-            "Isometriks\\Bundle\\SpamBundle\\Tests\\": "tests/"
+            "Isometriks\\SpamBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Isometriks\\SpamBundle\\Tests\\": "tests/"
         }
     }
 }
