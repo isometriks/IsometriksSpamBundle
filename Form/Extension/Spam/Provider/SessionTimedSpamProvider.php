@@ -43,7 +43,7 @@ class SessionTimedSpamProvider implements TimedSpamProviderInterface
          */
         if (null !== $options['min']) {
             $minTime = clone $startTime;
-            $minTime->modify(sprintf('+%d seconds', $options['min']));
+            $minTime->modify(\sprintf('+%d seconds', $options['min']));
 
             $valid &= $minTime < $currentTime;
         }
@@ -53,7 +53,7 @@ class SessionTimedSpamProvider implements TimedSpamProviderInterface
          */
         if (null !== $options['max']) {
             $maxTime = clone $startTime;
-            $maxTime->modify(sprintf('+%d seconds', $options['max']));
+            $maxTime->modify(\sprintf('+%d seconds', $options['max']));
 
             $valid &= $maxTime > $currentTime;
         }

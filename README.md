@@ -3,6 +3,11 @@
 Please feel free to send pull requests. I would like to incorporate a bunch of
 spam methods into this project.
 
+### Requirements
+
+* PHP 7.4 or newer
+* Symfony 5.4, 6.x, 7.x or 8.x
+
 ### Installation
 
 Install via Composer:
