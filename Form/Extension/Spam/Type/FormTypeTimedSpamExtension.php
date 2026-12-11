@@ -73,9 +73,4 @@ class FormTypeTimedSpamExtension extends AbstractTypeExtension
     {
         return [FormType::class];
     }
-
-    public function getExtendedType(): string
-    {
-        return FormType::class;
-    }
 }

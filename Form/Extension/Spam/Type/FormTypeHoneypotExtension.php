@@ -48,7 +48,7 @@ class FormTypeHoneypotExtension extends AbstractTypeExtension
     {
         if ($options['honeypot'] && !$view->parent && $options['compound']) {
             if ($form->has($options['honeypot_field'])) {
-                throw new \RuntimeException(sprintf('Honeypot field "%s" is already in use.', $options['honeypot_field']));
+                throw new \RuntimeException(\sprintf('Honeypot field "%s" is already in use.', $options['honeypot_field']));
             }
 
             $formOptions = [
@@ -90,10 +90,5 @@ class FormTypeHoneypotExtension extends AbstractTypeExtension
     public static function getExtendedTypes(): iterable
     {
         return [FormType::class];
-    }
-
-    public function getExtendedType(): string
-    {
-        return FormType::class;
     }
 }

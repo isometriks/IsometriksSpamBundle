@@ -4,7 +4,7 @@ on:
   pull_request: ~
   push:
     branches:
-      - main
+      - master
   release:
     types:
       - created
@@ -13,48 +13,53 @@ on:
 
 jobs:
   test:
-    name: "Build and Test - PHP ${{ matrix.php }} Symfony:${{ matrix.symfony-version }} ${{ matrix.deps }}"
+    name: "Build and Test - PHP ${{ matrix.php }} Symfony:${{ matrix.symfony-version }}"
     runs-on: ubuntu-latest
     env:
       SYMFONY_REQUIRE: ${{ matrix.symfony-version }}
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - symfony-version: 5.4
-            php: 7.4
-          - symfony-version: 6.4
-            php: 8.1
-          - symfony-version: 7.0
-            php: 8.2
+          - symfony-version: '5.4.*'
+            php: '7.4'
+          - symfony-version: '6.4.*'
+            php: '8.1'
+          - symfony-version: '7.4.*'
+            php: '8.2'
+          - symfony-version: '^8.0'
+            php: '8.4'
+          - symfony-version: '^8.0'
+            php: '8.5'
     steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           coverage: none
           php-version: ${{ matrix.php }}
+          # Flex is what makes SYMFONY_REQUIRE restrict the installed Symfony version
+          tools: flex
 
       - name: Install dependencies
-        run: composer install
+        run: composer update --prefer-dist --no-progress
 
       - name: Run tests
-        run: |
-          ./vendor/bin/simple-phpunit
+        run: ./vendor/bin/phpunit
 
   php-cs-fixer:
     name: PHP CS Fixer
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 7.4
+          # Lowest supported PHP, so the fixer never suggests newer syntax
+          php-version: '7.4'
           tools: php-cs-fixer
 
       - name: Run PHP-CS-Fixer
