@@ -14,6 +14,12 @@ class TestKernel extends Kernel
 {
     use MicroKernelTrait;
 
+    /**
+     * Configuration for the "isometriks_spam" extension. Set it before
+     * booting the kernel; an empty array keeps the bundle defaults.
+     */
+    public static array $bundleConfig = [];
+
     public function __construct()
     {
         parent::__construct('test', true);
@@ -46,16 +52,21 @@ class TestKernel extends Kernel
                 'log' => true,
             ],
         ]);
+
+        if ([] !== self::$bundleConfig) {
+            $builder->loadFromExtension('isometriks_spam', self::$bundleConfig);
+        }
     }
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir().'/cache'.spl_object_hash($this);
+        // One directory per bundle config, so the container is built once per config
+        return sys_get_temp_dir().'/isometriks_spam_test/'.md5(serialize(self::$bundleConfig)).'/cache';
     }
 
     public function getLogDir(): string
     {
-        return sys_get_temp_dir().'/logs'.spl_object_hash($this);
+        return sys_get_temp_dir().'/isometriks_spam_test/logs';
     }
 
     public function getProjectDir(): string

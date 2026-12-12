@@ -12,18 +12,21 @@ class HoneypotValidationListener implements EventSubscriberInterface
 {
     private ?TranslatorInterface $translator;
     private string $translationDomain;
-    private string $fieldName;
+    private array $fieldNames;
     private string $errorMessage;
 
+    /**
+     * @param string|string[] $fieldNames
+     */
     public function __construct(
         ?TranslatorInterface $translator,
         string $translationDomain,
-        string $fieldName,
+        $fieldNames,
         string $errorMessage
     ) {
         $this->translator = $translator;
         $this->translationDomain = $translationDomain;
-        $this->fieldName = $fieldName;
+        $this->fieldNames = (array) $fieldNames;
         $this->errorMessage = $errorMessage;
     }
 
@@ -33,7 +36,19 @@ class HoneypotValidationListener implements EventSubscriberInterface
         $data = $event->getData();
 
         if ($form->isRoot() && $form->getConfig()->getOption('compound')) {
-            if (!isset($data[$this->fieldName]) || !empty($data[$this->fieldName])) {
+            $valid = true;
+
+            foreach ($this->fieldNames as $fieldName) {
+                if (!isset($data[$fieldName]) || !empty($data[$fieldName])) {
+                    $valid = false;
+                }
+
+                if (\is_array($data)) {
+                    unset($data[$fieldName]);
+                }
+            }
+
+            if (!$valid) {
                 $errorMessage = $this->errorMessage;
 
                 if (null !== $this->translator) {
@@ -41,10 +56,6 @@ class HoneypotValidationListener implements EventSubscriberInterface
                 }
 
                 $form->addError(new FormError($errorMessage));
-            }
-
-            if (\is_array($data)) {
-                unset($data[$this->fieldName]);
             }
         }
 
