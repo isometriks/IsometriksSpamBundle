@@ -19,7 +19,11 @@
         "friendsofphp/php-cs-fixer": "^3.4",
         "phpunit/phpunit": "^9.6",
         "symfony/phpunit-bridge": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+        "symfony/rate-limiter": "^5.4 || ^6.0 || ^7.0 || ^8.0",
         "symfony/yaml": "^5.4 || ^6.0 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/rate-limiter": "To limit how many times one IP address can submit a form (the \"rate_limit\" option)"
     },
     "authors": [
         {

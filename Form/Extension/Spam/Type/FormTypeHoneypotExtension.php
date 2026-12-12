@@ -47,17 +47,13 @@ class FormTypeHoneypotExtension extends AbstractTypeExtension
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         if ($options['honeypot'] && !$view->parent && $options['compound']) {
-            if ($form->has($options['honeypot_field'])) {
-                throw new \RuntimeException(\sprintf('Honeypot field "%s" is already in use.', $options['honeypot_field']));
-            }
-
             $formOptions = [
                 'mapped' => false,
                 'label' => false,
                 'required' => false,
                 'attr' => [
                     'aria-hidden' => 'true',
-                    'aria-label' => $options['honeypot_field'],
+                    'aria-label' => '',
                     'autocomplete' => 'off',
                     'tabindex' => '-1',
                 ],
@@ -66,13 +62,21 @@ class FormTypeHoneypotExtension extends AbstractTypeExtension
             if ($options['honeypot_use_class']) {
                 $formOptions['attr']['class'] = $options['honeypot_hide_class'];
             } else {
-                $formOptions['attr']['style'] = 'display:none';
+                $formOptions['attr']['style'] = $options['honeypot_style'];
             }
 
             $factory = $form->getConfig()->getAttribute('honeypot_factory');
-            $honeypotForm = $factory->createNamed($options['honeypot_field'], TextType::class, null, $formOptions);
 
-            $view->children[$options['honeypot_field']] = $honeypotForm->createView($view);
+            foreach ((array) $options['honeypot_field'] as $field) {
+                if ($form->has($field)) {
+                    throw new \RuntimeException(\sprintf('Honeypot field "%s" is already in use.', $field));
+                }
+
+                $formOptions['attr']['aria-label'] = $field;
+                $honeypotForm = $factory->createNamed($field, TextType::class, null, $formOptions);
+
+                $view->children[$field] = $honeypotForm->createView($view);
+            }
         }
     }
 
@@ -82,9 +86,12 @@ class FormTypeHoneypotExtension extends AbstractTypeExtension
             'honeypot' => $this->defaults['global'],
             'honeypot_use_class' => $this->defaults['use_class'],
             'honeypot_hide_class' => $this->defaults['hide_class'],
+            'honeypot_style' => $this->defaults['style'] ?? 'display:none',
             'honeypot_field' => $this->defaults['field'],
             'honeypot_message' => $this->defaults['message'],
         ]);
+
+        $resolver->setAllowedTypes('honeypot_field', ['string', 'string[]']);
     }
 
     public static function getExtendedTypes(): iterable
